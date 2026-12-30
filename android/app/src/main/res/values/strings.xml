@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GitStore</string>
+    <string name="app_tagline">开源 GitHub Android 应用市场</string>
+    <string name="file_provider_desc">GitStore APK Installer</string>
+</resources>

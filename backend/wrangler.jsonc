@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gitstore-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-30",
+  // Pure Web APIs only (fetch, Request, Response, URL, Headers, crypto).
+  // Enable Workers Logs and Traces for production observability.
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+  // Optional KV cache binding. When unbound, the Worker gracefully falls back
+  // to Cloudflare Cache API and an in-memory TTL cache.
+  // To enable: run `npx wrangler kv namespace create CACHE_KV`, uncomment below,
+  // and run `npm run cf-typegen` to regenerate binding types.
+  //
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "CACHE_KV",
+  //     "id": "<YOUR_KV_NAMESPACE_ID>"
+  //   }
+  // ]
+  //
+  // Set GitHub token as a secret (raises API limit from 60 to 5000 req/hr):
+  //   npx wrangler secret put GITHUB_TOKEN
+}

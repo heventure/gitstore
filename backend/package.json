@@ -1,0 +1,24 @@
+{
+  "name": "gitstore-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight caching API backend for GitStore (Cloudflare Worker + local Node server)",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:node": "node src/node-server.ts",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.8.2",
+    "wrangler": "^3.109.0"
+  }
+}
